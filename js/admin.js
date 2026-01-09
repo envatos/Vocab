@@ -61,19 +61,19 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="form-header">Word #${i}</div>
             <div class="input-row">
               <input type="text" name="word_${i}" placeholder="English Word" required>
-              <input type="text" name="example_${i}" placeholder="Example Sentence (Optional - used as fallback)">
+             
             </div>
             <div class="input-row">
               <input type="text" name="meaning1_${i}" placeholder="Bangla Meaning 1 (Required)" required>
-              <input type="text" name="meaning2_${i}" placeholder="Bangla Meaning 2">
+              
             </div>
             <div class="input-row">
               <input type="text" name="syn1_${i}" placeholder="Synonym 1 (Required)" required>
-              <input type="text" name="syn2_${i}" placeholder="Synonym 2">
+              
             </div>
             <div class="input-row">
               <input type="text" name="ant1_${i}" placeholder="Antonym 1 (Required)" required>
-              <input type="text" name="ant2_${i}" placeholder="Antonym 2">
+              
             </div>
             <div class="input-row">
               <input type="text" name="context_${i}" placeholder="Context / Example">
@@ -107,13 +107,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 existingData.forEach((item, index) => {
                     const i = index + 1;
                     document.querySelector(`[name="word_${i}"]`).value = item.word || '';
-                    document.querySelector(`[name="example_${i}"]`).value = item.example || '';
+                    
                     document.querySelector(`[name="meaning1_${i}"]`).value = item.meanings?.[0] || '';
-                    document.querySelector(`[name="meaning2_${i}"]`).value = item.meanings?.[1] || '';
+                    
                     document.querySelector(`[name="syn1_${i}"]`).value = item.synonyms?.[0] || '';
-                    document.querySelector(`[name="syn2_${i}"]`).value = item.synonyms?.[1] || '';
+                    
                     document.querySelector(`[name="ant1_${i}"]`).value = item.antonyms?.[0] || '';
-                    document.querySelector(`[name="ant2_${i}"]`).value = item.antonyms?.[1] || '';
+                    
                     document.querySelector(`[name="context_${i}"]`).value = item.context || '';
                     document.querySelector(`[name="context_meaning_${i}"]`).value = item.contextMeaning || '';
                 });
