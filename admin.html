@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vocab Admin</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1>Admin Dashboard</h1>
+      <div class="controls">
+        <a href="index.html"><button class="secondary">View Site</button></a>
+        <button id="toggleTheme">Dataset Mode</button>
+        <button id="cloudSetupBtn" style="background-color: #8b5cf6;">☁️ Cloud Setup</button>
+      </div>
+    </header>
+
+    <!-- Cloud Credentials Modal/Form -->
+    <div id="cloudSetupForm"
+      style="display: none; background: var(--card-bg); padding: 20px; border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 20px;">
+      <h3>Cloud Storage Setup (JSONBin.io)</h3>
+      <p style="font-size: 0.9rem; margin-bottom: 10px; color: #64748b;">Enter your Bin ID and Master Key to sync data.
+      </p>
+      <div class="input-row">
+        <input type="text" id="binIdInput" placeholder="Bin ID (e.g. 659d...)" required>
+        <input type="password" id="apiKeyInput" placeholder="Master Key (X-Master-Key)" required>
+      </div>
+      <button id="saveCredsBtn" style="width: auto; padding: 10px;">Save Credentials</button>
+    </div>
+
+    <div class="date-selector" style="margin-bottom: 20px;">
+      <label for="datePicker">Date to Add Words For: </label>
+      <input type="date" id="datePicker">
+    </div>
+
+    <form id="vocabForm">
+      <!-- 5 Word Slots -->
+      <div id="wordInputs"></div>
+
+      <button type="submit" style="width: 100%; padding: 15px; margin-top: 20px; font-size: 1.1rem;">Save Daily
+        Words</button>
+    </form>
+
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+
+</html>

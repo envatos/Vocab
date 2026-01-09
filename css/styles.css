@@ -1,0 +1,233 @@
+:root {
+  --primary-color: #3b82f6;
+  --bg-color: #f8fafc;
+  --text-color: #1e293b;
+  --card-bg: #ffffff;
+  --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --border-color: #e2e8f0;
+  --accent-color: #10b981;
+}
+
+body.dark-mode {
+  --primary-color: #60a5fa;
+  --bg-color: #0f172a;
+  --text-color: #f1f5f9;
+  --card-bg: #1e293b;
+  --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.5);
+  --border-color: #334155;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  padding: 20px;
+  line-height: 1.5;
+}
+
+/* Layout */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+button {
+  padding: 8px 16px;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+button.secondary {
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+}
+
+/* Grid */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+/* Flashcard Component */
+.flashcard {
+  perspective: 1000px;
+  height: 400px;
+  cursor: pointer;
+}
+
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  box-shadow: var(--card-shadow);
+  border-radius: 12px;
+}
+
+.flashcard.flipped .flashcard-inner {
+  transform: rotateY(180deg);
+}
+
+.flashcard-front, .flashcard-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Vertically center content */
+  align-items: center; /* Horizontally center content */
+  padding: 20px;
+  overflow-y: auto; /* Scroll if content overflows */
+}
+
+.flashcard-back {
+  transform: rotateY(180deg);
+  background-color: var(--card-bg); /* Ensure consistent bg */
+}
+
+/* Content Styling */
+.word-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--primary-color);
+  margin-bottom: 20px;
+}
+
+.meaning-box {
+  background: rgba(59, 130, 246, 0.1);
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  width: 100%;
+}
+
+.label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.syn-ant-box {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 0.9rem;
+}
+
+.speaker-icon {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  color: var(--text-color);
+  padding: 5px;
+  font-size: 1.2rem;
+  z-index: 10; 
+}
+.speaker-icon:hover {
+  color: var(--primary-color);
+  background: none;
+}
+
+/* Admin Styles */
+.admin-form-group {
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: var(--card-shadow);
+  margin-bottom: 20px;
+}
+.form-header { margin-bottom: 10px; font-weight: bold;}
+.input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+input { 
+  width: 100%; padding: 8px; border: 1px solid var(--border-color); 
+  border-radius: 4px; background: var(--bg-color); color: var(--text-color);
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .input-row { grid-template-columns: 1fr; }
+}
+
+/* Print / PDF */
+@media print {
+  header, .controls, .speaker-icon { display: none !important; }
+  body { background: white; color: black; padding: 0; }
+  .cards-grid { display: block; }
+  .flashcard { 
+    height: auto; 
+    border: 1px solid #000; 
+    page-break-inside: avoid; 
+    margin-bottom: 20px;
+    perspective: none; 
+  }
+  .flashcard-inner { 
+    transform: none !important; 
+    box-shadow: none; 
+    position: static;
+  }
+  .flashcard-front, .flashcard-back {
+    position: static;
+    display: block;
+    height: auto;
+    border: none;
+    border-bottom: 1px dashed #ccc;
+    padding: 10px;
+    backface-visibility: visible;
+    transform: none;
+  }
+  .flashcard-back { transform: none; }
+}
