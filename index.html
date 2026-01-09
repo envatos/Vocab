@@ -19,9 +19,22 @@
                 <button id="nextDay">Next →</button>
                 <button id="toggleTheme" class="secondary">Dark Mode</button>
                 <button id="printBtn" class="secondary">🖨️ PDF</button>
+                <button id="settingsBtn" class="secondary">⚙️</button>
                 <a href="admin.html"><button class="secondary" style="font-size: 0.8rem;">Admin</button></a>
             </div>
         </header>
+
+        <!-- Cloud Credentials Modal -->
+        <div id="settingsModal"
+            style="display: none; background: var(--card-bg); padding: 20px; border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 20px;">
+            <h3>App Settings</h3>
+            <p style="font-size: 0.9rem; margin-bottom: 10px; color: #64748b;">Connect to Cloud Database</p>
+            <div class="input-row">
+                <input type="text" id="binIdInput" placeholder="Bin ID" required>
+                <input type="password" id="apiKeyInput" placeholder="Master Key" required>
+            </div>
+            <button id="saveSettingsBtn" style="width: auto; padding: 10px; margin-top: 10px;">Save & Connect</button>
+        </div>
 
         <div id="cardsContainer" class="cards-grid">
             <!-- Cards injected here -->
